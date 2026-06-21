@@ -4,6 +4,10 @@ frontend:
     preBuild:
       commands:
         - npm install --cache .npm --prefer-offline
+        # Amplify only injects console-configured env vars at build time, not into the
+        # deployed SSR Lambda's runtime — write them to .env.production so Next.js bundles
+        # them into the server output it actually deploys.
+        - env | grep -E '^(GITHUB_REPO|GITHUB_TOKEN|GITHUB_BRANCH|APP_NAME|APP_DESCRIPTION)=' >> .env.production
     build:
       commands:
         - npm run build
